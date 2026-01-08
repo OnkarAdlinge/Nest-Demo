@@ -2,19 +2,17 @@ import {
   Body,
   Controller,
   Get,
+  Param,
+  ParseIntPipe,
   Post,
   Request,
   UseGuards,
 } from '@nestjs/common';
-import { CreateUserDTO } from './createUserDTO';
+import { CreateUserDTO } from './usersDTO/createUserDTO';
 import { UsersService } from './users.service';
-import { LoginDTO } from './loginDTO';
+import { LoginDTO } from './usersDTO/loginDTO';
 import { AuthGuard } from './auth/auth.guard';
-import { UserProfileDTO } from './userProfileDTO';
 
-interface AuthenticatedRequest extends Request {
-  user: UserProfileDTO;
-}
 @Controller('users')
 export class UsersController {
   constructor(private userService: UsersService) {}
@@ -35,8 +33,8 @@ export class UsersController {
   }
 
   @UseGuards(AuthGuard)
-  @Get('/profile')
-  getProfile(@Request() req: AuthenticatedRequest) {
-    return req.user;
+  @Get('/:id')
+  async getUserProfileDataById(@Param('id', ParseIntPipe) id: number) {
+    return await this.userService.getUserProfileDataById(id);
   }
 }

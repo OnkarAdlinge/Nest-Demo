@@ -3,12 +3,14 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { CreateUserDTO } from './createUserDTO';
-import { SignupResponse } from './result';
+import { CreateUserDTO } from './usersDTO/createUserDTO';
+import { SignupResponse } from './usersDTO/SignupResponse';
 import * as bcrypt from 'bcryptjs';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { LoginDTO } from './loginDTO';
+import { LoginDTO } from './usersDTO/loginDTO';
 import { JwtService } from '@nestjs/jwt';
+import { UserProfileDTO } from './usersDTO/userProfileDTO';
+import { LoginResponseDTO } from './usersDTO/loginResponseDTO';
 
 @Injectable()
 export class UsersService {
@@ -40,7 +42,7 @@ export class UsersService {
     });
   }
 
-  async login(payload: LoginDTO): Promise<{ accessToken: string }> {
+  async login(payload: LoginDTO): Promise<LoginResponseDTO> {
     const user = await this.prisma.user.findFirst({
       where: {
         email: payload.email,
@@ -61,11 +63,49 @@ export class UsersService {
     }
 
     const accessToken = await this.jwtService.signAsync(
-      { email: user.email, id: user.id },
+      { email: user.email, id: user.id, firstName: user.firstName },
       { expiresIn: '1d' },
     );
 
-    return { accessToken };
+    return {
+      id: user.id,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      email: user.email,
+      authToken: accessToken,
+    };
+  }
+
+  async getUserProfileDataById(id: number): Promise<UserProfileDTO> {
+    const existingUser = await this.prisma.user.findUnique({
+      where: {
+        id: id,
+      },
+      select: {
+        id: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        createdAt: true,
+        birthDate: true,
+      },
+    });
+
+    if (!existingUser) {
+      throw new BadRequestException('Invalid Id', {
+        cause: new Error(),
+        description: 'User not exist',
+      });
+    }
+
+    return {
+      id: existingUser.id,
+      email: existingUser.email,
+      firstName: existingUser.firstName,
+      lastName: existingUser.lastName,
+      createdAt: existingUser.createdAt,
+      birthDate: existingUser.birthDate,
+    };
   }
 
   async encryptPassword(plainText: string, saltRounds: number) {

@@ -1,16 +1,17 @@
 import { IsOptional, IsEmail, IsNotEmpty } from 'class-validator';
 
 export class UserProfileDTO {
+  id: number;
   @IsOptional()
-  firstName: string;
+  firstName: string | null;
 
   @IsOptional()
-  lastName: string;
+  lastName: string | null;
 
   @IsEmail()
   @IsNotEmpty()
   email: string;
 
-  // @IsNotEmpty()
-  // birthDate: string;
+  createdAt: Date;
+  birthDate: Date;
 }

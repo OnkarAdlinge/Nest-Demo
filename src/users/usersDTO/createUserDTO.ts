@@ -14,6 +14,6 @@ export class CreateUserDTO {
   @IsNotEmpty()
   password: string;
 
-  // @IsNotEmpty()
-  // birthDate: string;
+  @IsNotEmpty()
+  birthDate: string;
 }
