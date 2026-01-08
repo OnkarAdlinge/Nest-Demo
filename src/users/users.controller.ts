@@ -5,6 +5,7 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  Query,
   Request,
   UseGuards,
 } from '@nestjs/common';
@@ -12,6 +13,7 @@ import { CreateUserDTO } from './usersDTO/createUserDTO';
 import { UsersService } from './users.service';
 import { LoginDTO } from './usersDTO/loginDTO';
 import { AuthGuard } from './auth/auth.guard';
+import { UserProfileDTO } from './usersDTO/userProfileDTO';
 
 @Controller('users')
 export class UsersController {
@@ -36,5 +38,14 @@ export class UsersController {
   @Get('/:id')
   async getUserProfileDataById(@Param('id', ParseIntPipe) id: number) {
     return await this.userService.getUserProfileDataById(id);
+  }
+
+  @Post('/update')
+  async updateUser(
+    @Query('id', ParseIntPipe) id: number,
+    @Body()
+    userProfileDTO: UserProfileDTO,
+  ) {
+    return await this.userService.updateUser({ ...userProfileDTO, id });
   }
 }

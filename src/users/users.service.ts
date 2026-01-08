@@ -11,6 +11,7 @@ import { LoginDTO } from './usersDTO/loginDTO';
 import { JwtService } from '@nestjs/jwt';
 import { UserProfileDTO } from './usersDTO/userProfileDTO';
 import { LoginResponseDTO } from './usersDTO/loginResponseDTO';
+import { Prisma } from 'generated/prisma/client';
 
 @Injectable()
 export class UsersService {
@@ -106,6 +107,42 @@ export class UsersService {
       createdAt: existingUser.createdAt,
       birthDate: existingUser.birthDate,
     };
+  }
+
+  async updateUser(payload: UserProfileDTO): Promise<{ result: string }> {
+    try {
+      await this.prisma.user.update({
+        where: { id: payload.id },
+        data: {
+          ...(payload.email !== undefined && { email: payload.email }),
+          ...(payload.firstName !== undefined && {
+            firstName: payload.firstName,
+          }),
+          ...(payload.lastName !== undefined && { lastName: payload.lastName }),
+          ...(payload.birthDate !== undefined && {
+            birthDate: payload.birthDate,
+          }),
+        },
+      });
+
+      return { result: 'User data updated successfully' };
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new BadRequestException('User not exist');
+      }
+
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new BadRequestException('Email already exists');
+      }
+
+      throw error;
+    }
   }
 
   async encryptPassword(plainText: string, saltRounds: number) {
