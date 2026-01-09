@@ -15,7 +15,7 @@ import { LoginDTO } from './usersDTO/loginDTO';
 import { AuthGuard } from './auth/auth.guard';
 import { UserProfileDTO } from './usersDTO/userProfileDTO';
 
-@Controller('users')
+@Controller('/users')
 export class UsersController {
   constructor(private userService: UsersService) {}
   @Post('/signup')
