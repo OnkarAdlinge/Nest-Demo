@@ -21,12 +21,12 @@
     }
   },
   {
-    "url": "users/1",
+    "url": "users?id=1",
     "method": "GET",
     "payload": {}
   },
   {
-    "url": "users/update?id=1",
+    "url": "users/update",
     "method": "POST",
     "payload": {
       "email": "jane@gmail.com",

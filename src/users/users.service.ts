@@ -12,6 +12,7 @@ import { JwtService } from '@nestjs/jwt';
 import { UserProfileDTO } from './usersDTO/userProfileDTO';
 import { LoginResponseDTO } from './usersDTO/loginResponseDTO';
 import { Prisma } from 'generated/prisma/client';
+import { UpdateUserProfileDTO } from './usersDTO/updateUserProfileDTO';
 
 @Injectable()
 export class UsersService {
@@ -109,7 +110,7 @@ export class UsersService {
     };
   }
 
-  async updateUser(payload: UserProfileDTO): Promise<{ result: string }> {
+  async updateUser(payload: UpdateUserProfileDTO): Promise<{ result: string }> {
     try {
       await this.prisma.user.update({
         where: { id: payload.id },
@@ -120,7 +121,7 @@ export class UsersService {
           }),
           ...(payload.lastName !== undefined && { lastName: payload.lastName }),
           ...(payload.birthDate !== undefined && {
-            birthDate: payload.birthDate,
+            birthDate: new Date(payload.birthDate),
           }),
         },
       });

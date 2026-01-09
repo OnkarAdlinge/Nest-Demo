@@ -1,4 +1,4 @@
-import { IsOptional, IsEmail, IsNotEmpty } from 'class-validator';
+import { IsOptional, IsEmail, IsNotEmpty, IsDateString } from 'class-validator';
 
 export class UserProfileDTO {
   id: number;
@@ -13,5 +13,6 @@ export class UserProfileDTO {
   email: string;
 
   createdAt: Date;
+  @IsDateString()
   birthDate: Date;
 }

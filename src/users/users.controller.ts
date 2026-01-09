@@ -2,7 +2,6 @@ import {
   Body,
   Controller,
   Get,
-  Param,
   ParseIntPipe,
   Post,
   Query,
@@ -13,7 +12,7 @@ import { CreateUserDTO } from './usersDTO/createUserDTO';
 import { UsersService } from './users.service';
 import { LoginDTO } from './usersDTO/loginDTO';
 import { AuthGuard } from './auth/auth.guard';
-import { UserProfileDTO } from './usersDTO/userProfileDTO';
+import { UpdateUserProfileDTO } from './usersDTO/updateUserProfileDTO';
 
 @Controller('/users')
 export class UsersController {
@@ -35,17 +34,16 @@ export class UsersController {
   }
 
   @UseGuards(AuthGuard)
-  @Get('/:id')
-  async getUserProfileDataById(@Param('id', ParseIntPipe) id: number) {
+  @Get()
+  async getUserProfileDataById(@Query('id', ParseIntPipe) id: number) {
     return await this.userService.getUserProfileDataById(id);
   }
 
   @Post('/update')
   async updateUser(
-    @Query('id', ParseIntPipe) id: number,
     @Body()
-    userProfileDTO: UserProfileDTO,
+    updateUserProfileDTO: UpdateUserProfileDTO,
   ) {
-    return await this.userService.updateUser({ ...userProfileDTO, id });
+    return await this.userService.updateUser(updateUserProfileDTO);
   }
 }
