@@ -11,8 +11,8 @@ import { LoginDTO } from './usersDTO/loginDTO';
 import { JwtService } from '@nestjs/jwt';
 import { UserProfileDTO } from './usersDTO/userProfileDTO';
 import { LoginResponseDTO } from './usersDTO/loginResponseDTO';
-import { Prisma } from 'generated/prisma/client';
 import { UpdateUserProfileDTO } from './usersDTO/updateUserProfileDTO';
+import { Prisma } from 'src/generated/prisma/client';
 
 @Injectable()
 export class UsersService {
